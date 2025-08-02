@@ -1,0 +1,140 @@
+
+{{ 'rb_custom_bundle.css' | asset_url | stylesheet_tag }}
+{{ 'rb_custom_bundle.js' | asset_url | script_tag }}
+
+{% style %}
+.section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  background:{{ section.settings.bg-color }};  
+}
+@media screen and (min-width: 750px) {
+.section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+}
+}
+{% endstyle %}
+<div class="product-bundal-grid-main section-{{ section.id }}">
+    {% if  section.settings.main_heading != blank %} <h2 class="product-bundal-grid-heading">{{ section.settings.main_heading }}</h2>{% endif %}
+    <div class="product-bundal-grid-inner page-width">
+        <div class="product-bundal-grid-contaner">
+             {% for product in section.settings.product_list %}
+                <div class="product-bundal-grid-product">
+                    <div class="product-bundal-grid-product-card">
+                        <div class="product-bundal-grid-product-image">
+                            <img src="{{ product.featured_image | img_url: '360x' }}" alt="{{ product.title }}">
+                        </div>   
+                        <div class="product-bundal-grid-product-info">
+                            <div class="product-bundal-grid-product-info-inner">
+                                <div class="product-bundal-grid-product-title">{{ product.title }}<a href="{{ product.url }}"> </a></div>
+                                <div class="product-bundal-grid-product-price" data-price="{{ product.price | money_without_currency}}">{{ product.price | money_with_currency }}</div>
+                            </div>
+                            <div class="product-bundal-grid-product-button">
+                                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"class="product-variant-id" >
+                                <span>Add to bundal</span>
+                                <svg class="product-bundal-grid-svg btn-plus-svg" width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.417 8.36005C14.417 8.55896 14.338 8.74972 14.1973 8.89038C14.0567 9.03103 13.8659 9.11005 13.667 9.11005H8.91699V13.86C8.91699 14.059 8.83797 14.2497 8.69732 14.3904C8.55667 14.531 8.3659 14.61 8.16699 14.61C7.96808 14.61 7.77731 14.531 7.63666 14.3904C7.49601 14.2497 7.41699 14.059 7.41699 13.86V9.11005H2.66699C2.46808 9.11005 2.27731 9.03103 2.13666 8.89038C1.99601 8.74972 1.91699 8.55896 1.91699 8.36005C1.91699 8.16113 1.99601 7.97037 2.13666 7.82972C2.27731 7.68906 2.46808 7.61005 2.66699 7.61005H7.41699V2.86005C7.41699 2.66113 7.49601 2.47037 7.63666 2.32972C7.77731 2.18906 7.96808 2.11005 8.16699 2.11005C8.3659 2.11005 8.55667 2.18906 8.69732 2.32972C8.83797 2.47037 8.91699 2.66113 8.91699 2.86005V7.61005H13.667C13.8659 7.61005 14.0567 7.68906 14.1973 7.82972C14.338 7.97037 14.417 8.16113 14.417 8.36005Z" fill="#24272B"/> </svg>
+                                <svg class="product-bundal-grid-svg btn-check-svg" width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M15.3646 5.39068L7.36458 13.3907C7.2949 13.4606 7.21211 13.5161 7.12095 13.5539C7.02978 13.5918 6.93204 13.6113 6.83333 13.6113C6.73462 13.6113 6.63688 13.5918 6.54572 13.5539C6.45455 13.5161 6.37176 13.4606 6.30208 13.3907L2.80208 9.89068C2.73232 9.82091 2.67698 9.73809 2.63922 9.64694C2.60146 9.55578 2.58203 9.45809 2.58203 9.35943C2.58203 9.26076 2.60146 9.16307 2.63922 9.07192C2.67698 8.98076 2.73232 8.89794 2.80208 8.82818C2.87185 8.75841 2.95467 8.70307 3.04582 8.66531C3.13697 8.62756 3.23467 8.60812 3.33333 8.60812C3.43199 8.60812 3.52969 8.62756 3.62084 8.66531C3.71199 8.70307 3.79482 8.75841 3.86458 8.82818L6.83396 11.7976L14.3033 4.32943C14.4442 4.18853 14.6353 4.10938 14.8346 4.10938C15.0338 4.10938 15.2249 4.18853 15.3658 4.32943C15.5067 4.47032 15.5859 4.66142 15.5859 4.86068C15.5859 5.05993 15.5067 5.25103 15.3658 5.39193L15.3646 5.39068Z" fill="white"/> </svg>
+                            </div>                       
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}        
+        </div> 
+        <div class="create-bundal-grid">
+            <div class="create-bundal-inner">
+                {% if  section.settings.bheading != blank %} <div class="create-bundal-heading">{{ section.settings.bheading }}</div>{% endif %}
+                {% if  section.settings.title != blank %} <div class="create-bundal-title">{{ section.settings.title }}</div>{% endif %}
+                <div class="create-bundal-progress-bar-main"><div class="create-bundal-prog-bar" style="width:0%;display: block;"></div></div>
+                <div class="create-bundal-contaner">
+
+                    
+                    <div class="wrap_box">
+                         <div class=" create-bundal-empty">
+                            <div class="create-bundal-image"></div>
+                            <div class="create-bundal-pro-info"></div>
+                        </div>
+                        <div class=" create-bundal-empty">
+                            <div class="create-bundal-image"></div>
+                            <div class="create-bundal-pro-info"></div>
+                        </div>
+                         <div class=" create-bundal-empty">
+                            <div class="create-bundal-image"></div>
+                            <div class="create-bundal-pro-info"></div>
+                        </div>
+                    </div>
+                    <div class="create-bundal-bottom">
+                        <div class="create-bundal-discount-main">
+                            <div class="create-bundal-discount-title">Discount</div>
+                            <div class="create-bundal-discount-price">- 00.00 (30%)</div>
+                        </div>
+                        <div class="create-bundal-total-main">
+                            <div class="create-bundal-total-title">Subtotal</div>
+                            <div class="create-bundal-total-price"> 00.00</div>
+                        </div>
+                        <div class="create-bundal-addto-main"><button class="atc_btn">Add 3 Items to Proceed </button>
+                        <svg width="17"  class="bundal-addto-check-svg"  height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.0306 9.08059L7.0306 14.0806C6.8897 14.2215 6.69861 14.3006 6.49935 14.3006C6.30009 14.3006 6.10899 14.2215 5.9681 14.0806C5.8272 13.9397 5.74805 13.7486 5.74805 13.5493C5.74805 13.3501 5.8272 13.159 5.9681 13.0181L10.4375 8.54996L5.96935 4.08059C5.89958 4.01082 5.84424 3.928 5.80649 3.83685C5.76873 3.74569 5.7493 3.648 5.7493 3.54934C5.7493 3.45067 5.76873 3.35298 5.80649 3.26183C5.84424 3.17067 5.89958 3.08785 5.96935 3.01809C6.03911 2.94832 6.12194 2.89298 6.21309 2.85522C6.30424 2.81747 6.40194 2.79803 6.5006 2.79803C6.59926 2.79803 6.69696 2.81747 6.78811 2.85522C6.87926 2.89298 6.96208 2.94832 7.03185 3.01809L12.0318 8.01809C12.1017 8.08785 12.1571 8.17071 12.1948 8.26191C12.2326 8.35312 12.2519 8.45088 12.2518 8.5496C12.2517 8.64831 12.2321 8.74602 12.1941 8.83714C12.1562 8.92826 12.1006 9.01099 12.0306 9.08059Z" fill="white"/>
+                            </svg>
+                            </svg></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+    "name":"Bundle List",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Bundle List Settings"
+        },
+          {
+            "type":"text",
+            "id":"main_heading",
+            "label":"Main Heading"
+        },
+        {
+            "type":"product_list",
+            "id":"product_list",
+            "label":"Select Products",
+        },
+        {
+            "type": "text",
+            "id": "before_add",
+            "label": "Heading",
+            "default": "Add to Bundle"
+        },
+        {
+            "type": "text",
+            "id": "after_add",
+            "label": "Heading",
+            "default": "Added to Bundle"
+        },
+         {
+            "type": "header",
+            "content": "Create Bundal"
+        },
+        {
+            "type":"text",
+            "id":"bheading",
+            "label":"Heading"
+        },
+          {
+            "type":"richtext",
+            "id":"title",
+            "label":"Title"
+        },
+
+    ],
+    "presets": [
+        {
+            "name": "Bundle List",
+            "category": "Custom"
+        }
+    ]
+}
+{% endschema %}
